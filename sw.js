@@ -1,5 +1,5 @@
-/* Offline-first Service Worker for The Mirror Legacy Arabic Web Reader (Flat Bundle) */
-const CACHE_VERSION = 'mirror-legacy-flat-v20261225211127';
+/* Offline-first Service Worker for The Mirror Legacy Arabic Web Reader (Volume Bundle) */
+const CACHE_VERSION = 'mirror-legacy-flat-v20261225222527';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   './app.js',
   './manifest.webmanifest',
   './cover.webp',
-  './book.json'
+  './meta.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -32,8 +32,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.endsWith('/api/lan-info')) return;
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for book.json so newly added chapters appear immediately
-  if (url.pathname.endsWith('/book.json')) {
+  // Network-first for meta.json so newly added chapters/volumes appear immediately
+  if (url.pathname.endsWith('/meta.json')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
