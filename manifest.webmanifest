@@ -1,0 +1,21 @@
+{
+  "name": "إرث المرآة — قارئ الرواية",
+  "short_name": "إرث المرآة",
+  "description": "واجهة قراءة عربية احترافية لرواية إرث المرآة (The Mirror Legacy) تعمل على الحاسوب والهاتف وحتى بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4efe4",
+  "theme_color": "#1c2a29",
+  "icons": [
+    {
+      "src": "./cover.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
