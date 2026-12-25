@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="sepia">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4efe4" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="إرث المرآة" />
+  <meta name="description" content="واجهة قراءة عربية احترافية لرواية إرث المرآة (The Mirror Legacy)" />
+  <title>إرث المرآة — The Mirror Legacy</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/webp" href="./cover.webp" />
+  <link rel="apple-touch-icon" href="./cover.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Thin Top Reading Progress Bar -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Top Header Bar -->
+  <header class="top-bar" id="topBar">
+    <div class="top-bar-inner">
+      <div class="top-group">
+        <button class="icon-btn" id="btnHome" type="button" title="الغلاف والرئيسية" aria-label="الرئيسية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        </button>
+        <button class="icon-btn" id="btnToc" type="button" title="فهرس الفصول (T)" aria-label="فهرس الفصول">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        </button>
+      </div>
+
+      <button class="bar-title-btn" id="barTitleBtn" type="button" title="إظهار الفهرس">
+        <span class="bar-book-name">إرث المرآة</span>
+        <span class="bar-chapter-name" id="barChapterName">النسخة العربية</span>
+      </button>
+
+      <div class="top-group">
+        <button class="icon-btn" id="btnGlossary" type="button" title="قاموس الأسماء والمصطلحات (G)" aria-label="قاموس الرواية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+        </button>
+        <button class="icon-btn" id="btnPhone" type="button" title="القراءة من الموبايل" aria-label="القراءة من الموبايل">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" type="button" title="إعدادات القراءة (S)" aria-label="إعدادات القراءة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="appMain">
+    <!-- Home / Cover View -->
+    <section class="home-view" id="homeView">
+      <div class="home-card">
+        <div class="cover-frame">
+          <img id="coverImg" src="./cover.webp" alt="غلاف رواية إرث المرآة" />
+          <div class="cover-badge" id="coverBadge">عينة المراجعة</div>
+        </div>
+        <div class="home-info">
+          <div class="eyebrow">رواية زراعة خلود صينية • ترجمة أدبية ثابتة المصطلحات</div>
+          <h1 class="book-title-ar" id="bookTitleAr">إرث المرآة</h1>
+          <div class="book-title-en" id="bookTitleEn">The Mirror Legacy</div>
+          <div class="book-author" id="bookAuthor">تأليف: جي يويرين</div>
+
+          <p class="book-synopsis" id="bookSynopsis">جارٍ تحميل نبذة الرواية...</p>
+
+          <div class="stats-row">
+            <div class="stat-pill">
+              <span class="stat-value" id="statTranslated">—</span>
+              <span class="stat-label">فصل مترجم</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value" id="statWords">—</span>
+              <span class="stat-label">كلمة عربية</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value" id="statGlossary">—</span>
+              <span class="stat-label">مصطلح مثبّت</span>
+            </div>
+          </div>
+
+          <div class="translation-bar-wrap">
+            <div class="translation-bar-meta">
+              <span>تقدّم الترجمة الحالية</span>
+              <span id="translationPct">0%</span>
+            </div>
+            <div class="translation-bar">
+              <div class="translation-bar-fill" id="translationBarFill"></div>
+            </div>
+          </div>
+
+          <div class="home-actions">
+            <button class="btn-primary" id="btnStartReading" type="button">ابدأ القراءة</button>
+            <button class="btn-secondary" id="btnHomeToc" type="button">فهرس الفصول</button>
+            <button class="btn-ghost" id="btnHomeGlossary" type="button">قاموس الرواية</button>
+            <button class="btn-ghost" id="btnHomePhone" type="button">افتح على الموبايل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Sample Chapter Grid -->
+      <div class="sample-section">
+        <div class="section-head">
+          <h2>الفصول المتاحة للقراءة</h2>
+          <span class="section-hint">اضغط على أي فصل لفتحه فوراً</span>
+        </div>
+        <div class="chapter-cards" id="homeChapterCards"></div>
+      </div>
+    </section>
+
+    <!-- Reader View -->
+    <article class="reader-view hidden" id="readerView">
+      <div class="reader-surface" id="readerSurface">
+        <div class="chapter-header">
+          <div class="chapter-ornament" aria-hidden="true">❖ ─── ◈ ─── ❖</div>
+          <div class="chapter-kicker" id="chapterKicker">الفصل 1</div>
+          <h1 class="chapter-title" id="chapterTitle">جارٍ التحميل...</h1>
+          <div class="chapter-sub-en" id="chapterSubEn"></div>
+          <div class="chapter-meta-row">
+            <span id="chapterReadTime">—</span>
+            <span aria-hidden="true">•</span>
+            <span id="chapterWords">—</span>
+            <span aria-hidden="true">•</span>
+            <button class="inline-bookmark-btn" id="btnBookmarkInline" type="button">إضافة إشارة مرجعية</button>
+          </div>
+        </div>
+
+        <div class="chapter-body" id="chapterBody"></div>
+
+        <footer class="chapter-footer">
+          <div class="chapter-ornament" aria-hidden="true">◈ ─── ❖ ─── ◈</div>
+          <div class="chapter-end-note" id="chapterEndNote"></div>
+          <div class="chapter-nav-cards">
+            <button class="nav-card" id="btnFooterPrev" type="button">
+              <span class="nav-card-label">→ الفصل السابق</span>
+              <span class="nav-card-title" id="footerPrevTitle">—</span>
+            </button>
+            <button class="nav-card nav-card-next" id="btnFooterNext" type="button">
+              <span class="nav-card-label">الفصل التالي ←</span>
+              <span class="nav-card-title" id="footerNextTitle">—</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- Bottom Floating Reader Bar -->
+  <nav class="bottom-bar hidden" id="bottomBar" aria-label="التنقل بين الفصول">
+    <div class="bottom-bar-inner">
+      <button class="nav-pill" id="btnPrev" type="button">→ السابق</button>
+      <div class="bottom-center">
+        <span id="readerPercent">0%</span>
+        <span class="bottom-sep">•</span>
+        <span id="bottomChapterLabel">الفصل 1</span>
+      </div>
+      <button class="nav-pill" id="btnNext" type="button">التالي ←</button>
+    </div>
+  </nav>
+
+  <!-- Backdrop -->
+  <div class="backdrop hidden" id="backdrop"></div>
+
+  <!-- Table of Contents Drawer -->
+  <aside class="drawer drawer-right hidden" id="tocDrawer" aria-label="فهرس الفصول">
+    <div class="drawer-header">
+      <div>
+        <h2>فهرس الفصول</h2>
+        <div class="drawer-sub" id="tocSummary">100 فصل</div>
+      </div>
+      <button class="icon-btn" data-close="tocDrawer" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="drawer-controls">
+      <input class="search-input" id="tocSearch" type="search" placeholder="ابحث برقم الفصل أو عنوانه..." />
+      <label class="toggle-chip">
+        <input type="checkbox" id="tocOnlyTranslated" />
+        <span>المترجمة فقط</span>
+      </label>
+    </div>
+    <div class="drawer-scroll" id="tocList"></div>
+  </aside>
+
+  <!-- Glossary Drawer -->
+  <aside class="drawer drawer-left hidden" id="glossaryDrawer" aria-label="قاموس الرواية">
+    <div class="drawer-header">
+      <div>
+        <h2>قاموس الأسماء والمصطلحات</h2>
+        <div class="drawer-sub" id="glossarySummary">قاموس ثابت طول الرواية</div>
+      </div>
+      <button class="icon-btn" data-close="glossaryDrawer" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="drawer-controls">
+      <input class="search-input" id="glossarySearch" type="search" placeholder="ابحث بالعربي أو الإنجليزي..." />
+      <div class="cat-tabs" id="glossaryTabs"></div>
+    </div>
+    <div class="drawer-scroll" id="glossaryList"></div>
+  </aside>
+
+  <!-- Settings Modal / Sheet -->
+  <aside class="drawer drawer-left hidden" id="settingsDrawer" aria-label="إعدادات القراءة">
+    <div class="drawer-header">
+      <div>
+        <h2>إعدادات القراءة</h2>
+        <div class="drawer-sub">تُحفظ تلقائياً على جهازك</div>
+      </div>
+      <button class="icon-btn" data-close="settingsDrawer" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="drawer-scroll settings-body">
+      <div class="setting-group">
+        <label class="setting-label">سمة القراءة</label>
+        <div class="theme-grid">
+          <button class="theme-swatch swatch-sepia" data-theme-choice="sepia" type="button">
+            <span>الرقّ العتيق</span>
+          </button>
+          <button class="theme-swatch swatch-light" data-theme-choice="light" type="button">
+            <span>الورق النقي</span>
+          </button>
+          <button class="theme-swatch swatch-dark" data-theme-choice="dark" type="button">
+            <span>ليلة المرآة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">نوع الخط</label>
+        <div class="seg-grid">
+          <button class="seg-btn" data-font-choice="amiri" type="button" style="font-family:'Amiri',serif;">أميري (أدبي)</button>
+          <button class="seg-btn" data-font-choice="plex" type="button" style="font-family:'IBM Plex Sans Arabic',sans-serif;">بليكس (عصري)</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-row">
+          <label class="setting-label" for="fontSizeRange">حجم الخط</label>
+          <span class="setting-val" id="fontSizeVal">22px</span>
+        </div>
+        <div class="stepper-row">
+          <button class="step-btn" id="fontDec" type="button">أ−</button>
+          <input id="fontSizeRange" type="range" min="16" max="30" step="1" value="22" />
+          <button class="step-btn" id="fontInc" type="button">أ+</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-row">
+          <label class="setting-label" for="lineHeightRange">تباعد الأسطر</label>
+          <span class="setting-val" id="lineHeightVal">2.0</span>
+        </div>
+        <input class="full-range" id="lineHeightRange" type="range" min="1.7" max="2.4" step="0.1" value="2.0" />
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">عرض عمود النص (على الحاسوب)</label>
+        <div class="seg-grid three">
+          <button class="seg-btn" data-width-choice="narrow" type="button">ضيق</button>
+          <button class="seg-btn" data-width-choice="medium" type="button">متوسط</button>
+          <button class="seg-btn" data-width-choice="wide" type="button">واسع</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">نقل التقدّم بين اللاب والموبايل</label>
+        <div class="seg-grid">
+          <button class="seg-btn" id="btnExportProgress" type="button">تصدير التقدّم</button>
+          <label class="seg-btn file-btn">
+            استيراد التقدّم
+            <input type="file" id="importProgressInput" accept="application/json" hidden />
+          </label>
+        </div>
+        <p class="setting-hint">يحفظ مكان قراءتك والفصول المقروءة والإشارات المرجعية في ملف صغير.</p>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">اختصارات لوحة المفاتيح</label>
+        <ul class="shortcuts-list">
+          <li><kbd>←</kbd> الفصل التالي • <kbd>→</kbd> الفصل السابق</li>
+          <li><kbd>T</kbd> الفهرس • <kbd>G</kbd> القاموس • <kbd>S</kbd> الإعدادات</li>
+          <li><kbd>Esc</kbd> إغلاق النوافذ</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Access / QR Modal -->
+  <div class="modal hidden" id="phoneModal" role="dialog" aria-modal="true" aria-labelledby="phoneModalTitle">
+    <div class="modal-header">
+      <h2 id="phoneModalTitle">القراءة من الموبايل</h2>
+      <button class="icon-btn" data-close="phoneModal" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="qrArea" class="qr-area">
+        <div class="qr-placeholder">جارٍ تجهيز رابط الشبكة المحلية...</div>
+      </div>
+      <div class="url-copy-box">
+        <code id="phoneUrlText" dir="ltr">—</code>
+        <button class="btn-small" id="btnCopyUrl" type="button">نسخ</button>
+      </div>
+      <ol class="phone-steps" id="phoneSteps">
+        <li>تأكّد أن الموبايل واللابتوب متصلان بنفس شبكة الواي فاي.</li>
+        <li>امسح رمز QR بكاميرا الموبايل (أو اكتب الرابط أعلاه في المتصفح).</li>
+        <li>من قائمة المتصفح اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> ليعمل كتطبيق أوفلاين.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
