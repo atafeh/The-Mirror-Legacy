@@ -1,5 +1,5 @@
 /* Offline-first Service Worker for The Mirror Legacy Arabic Web Reader (Flat Bundle) */
-const CACHE_VERSION = 'mirror-legacy-flat-v20261225200225';
+const CACHE_VERSION = 'mirror-legacy-flat-v20261225211127';
 const APP_SHELL = [
   './',
   './index.html',
