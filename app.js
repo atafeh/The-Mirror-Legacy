@@ -37,6 +37,7 @@
     manifest: null,
     glossary: null,
     chapterCache: new Map(),
+    volumePromises: new Map(),
     currentChapter: null,
     activeGlossaryCat: 'all',
     barsHidden: false,
@@ -343,11 +344,24 @@
     if (state.chapterCache.has(num)) return state.chapterCache.get(num);
     const entry = state.manifest.chapters.find((c) => c.number === num && c.translated);
     if (!entry) return null;
-    const res = await fetch(entry.path);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    state.chapterCache.set(num, data);
-    return data;
+    const volPath = entry.path;
+    if (!state.volumePromises.has(volPath)) {
+      const p = fetch(volPath).then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }).then((volData) => {
+        Object.entries(volData).forEach(([k, chData]) => {
+          state.chapterCache.set(Number(k), chData);
+        });
+        return volData;
+      }).catch((err) => {
+        state.volumePromises.delete(volPath);
+        throw err;
+      });
+      state.volumePromises.set(volPath, p);
+    }
+    await state.volumePromises.get(volPath);
+    return state.chapterCache.get(num) || null;
   }
 
   function showHome() {
@@ -710,16 +724,11 @@
     bindEvents();
 
     try {
-      const bRes = await fetch('./book.json', { cache: 'no-cache' });
-      if (!bRes.ok) throw new Error(`HTTP ${bRes.status}`);
-      const bundle = await bRes.json();
+      const mRes = await fetch('./meta.json', { cache: 'no-cache' });
+      if (!mRes.ok) throw new Error(`HTTP ${mRes.status}`);
+      const bundle = await mRes.json();
       state.manifest = bundle.manifest;
       state.glossary = bundle.glossary;
-      if (bundle.chapters) {
-        Object.entries(bundle.chapters).forEach(([num, chData]) => {
-          state.chapterCache.set(Number(num), chData);
-        });
-      }
 
       renderGlossaryTabs();
       renderGlossaryList();
